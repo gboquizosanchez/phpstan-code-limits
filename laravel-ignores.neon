@@ -21,6 +21,7 @@ parameters:
                 - codeLimits.concat
                 - codeLimits.ellipsis
                 - codeLimits.transChoice
+                - codeLimits.longCall
                 - codeLimits.spelling
                 - codeLimits.docblockShape
                 - codeLimits.docblockRedundant

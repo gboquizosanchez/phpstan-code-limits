@@ -99,6 +99,16 @@ final class CodeLimitsRuleTest extends RuleTestCase
         ]);
     }
 
+    public function test_it_reports_long_calls_written_on_one_line(): void
+    {
+        $message = 'sprintf(): the line is longer than 80 characters, write one argument per line with a trailing comma.';
+
+        $this->analyse([__DIR__.'/Fixtures/LongCall.php'], [
+            [$message, 7],
+            [$message, 18],
+        ]);
+    }
+
     public function test_it_skips_comments_and_strings_that_are_not_english(): void
     {
         $this->analyse([__DIR__.'/Fixtures/SpellingFrench.php'], [

@@ -5,7 +5,10 @@ declare(strict_types=1);
 
 use Boquizo\PHPStanCodeLimits\Installer;
 
-$autoload = $_composer_autoload_path ?? sprintf('%s/../vendor/autoload.php', __DIR__);
+$autoload = $_composer_autoload_path ?? sprintf(
+    '%s/../vendor/autoload.php',
+    __DIR__,
+);
 require $autoload;
 
 $written = new Installer((string) getcwd())->install();

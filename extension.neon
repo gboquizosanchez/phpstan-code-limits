@@ -6,6 +6,7 @@ parametersSchema:
         maxLineLength: int()
         spellingAdd: arrayOf(string(), string())
         spellingSkip: listOf(string())
+        longCallFunctions: listOf(string())
         spellingForeignWords: listOf(string())
         spellingSkipPaths: listOf(string())
     ])
@@ -48,6 +49,12 @@ parameters:
             - pas
             - que
             - qui
+        # Calls written on one line that is too long go one argument per line.
+        longCallFunctions:
+            - sprintf
+            - __
+            - trans
+            - trans_choice
 
 services:
     -

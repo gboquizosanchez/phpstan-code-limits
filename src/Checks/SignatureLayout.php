@@ -46,7 +46,12 @@ final readonly class SignatureLayout
             $params,
         );
         $closing = SourceFile::collapse(mb_ltrim($tail, ", \t\r\n"));
-        $oneLine = sprintf('%s%s%s', $head, implode(', ', $parameters), $closing);
+        $oneLine = sprintf(
+            '%s%s%s',
+            $head,
+            implode(', ', $parameters),
+            $closing,
+        );
 
         return new self(
             mb_strlen($oneLine),

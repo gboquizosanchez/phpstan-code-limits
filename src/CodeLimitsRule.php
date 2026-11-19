@@ -13,6 +13,7 @@ use Boquizo\PHPStanCodeLimits\Checks\DocblockRedundantCheck;
 use Boquizo\PHPStanCodeLimits\Checks\DocblockShapeCheck;
 use Boquizo\PHPStanCodeLimits\Checks\EllipsisCheck;
 use Boquizo\PHPStanCodeLimits\Checks\ForeachCheck;
+use Boquizo\PHPStanCodeLimits\Checks\LongCallCheck;
 use Boquizo\PHPStanCodeLimits\Checks\MatchArmCheck;
 use Boquizo\PHPStanCodeLimits\Checks\MethodCountCheck;
 use Boquizo\PHPStanCodeLimits\Checks\NestedArgumentsCheck;
@@ -50,6 +51,7 @@ final readonly class CodeLimitsRule implements Rule
      *     maxLineLength: int,
      *     spellingAdd: array<string, string>,
      *     spellingSkip: list<string>,
+     *     longCallFunctions: list<string>,
      *     spellingForeignWords: list<string>,
      *     spellingSkipPaths: list<string>,
      * } $limits
@@ -72,6 +74,10 @@ final readonly class CodeLimitsRule implements Rule
             new NestedArgumentsCheck($limits['maxLineLength']),
             new TupleDestructuringCheck,
             new TransChoiceCheck,
+            new LongCallCheck(
+                $limits['longCallFunctions'],
+                $limits['maxLineLength'],
+            ),
             new DocblockShapeCheck($limits['maxLineLength']),
             new DocblockRedundantCheck,
             new DocblockProseCheck,

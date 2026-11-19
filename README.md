@@ -118,6 +118,7 @@ as `composer test` and IDEs do.
 | `codeLimits.concat`          | String interpolation or `sprintf()` instead of `.` concatenation.                                                                             |
 | `codeLimits.ellipsis`        | Three ASCII dots `...` instead of the single ellipsis character (U+2026).                                                                     |
 | `codeLimits.transChoice`     | `trans_choice()` with replacements: one argument per line with a trailing comma, not `trans_choice('k', $n, ['count' => $n])`.                |
+| `codeLimits.longCall`        | `sprintf()`, `__()`, `trans()` or `trans_choice()` with 2+ arguments on a line over 80 characters: one argument per line with a trailing comma.|
 | `codeLimits.spelling`        | American spelling in comments, strings and code, from a configurable list: `colour` becomes `color`.                               |
 | `codeLimits.docblockShape`   | An array shape in a docblock is written one key per line with a trailing comma, unless it has up to 3 keys and fits in 80 characters.|
 | `codeLimits.docblockRedundant` | A docblock repeats the code: `@return`, `@param` or `@var` equal to the native type, `@throws Throwable`, a description made of the name.|
@@ -163,6 +164,21 @@ parameters:
         spellingSkip:
             - centre
 ```
+
+`codeLimits.longCall` covers a closed list of functions, a parameter you can change:
+
+```neon
+parameters:
+    codeLimits:
+        longCallFunctions:
+            - sprintf
+            - __
+            - trans
+            - trans_choice
+            - vsprintf
+```
+
+Write the key as `longCallFunctions!` to replace the list instead of adding to it.
 
 Turn a limit off, everywhere or for some paths, with PHPStan's own `ignoreErrors`:
 
