@@ -49,7 +49,7 @@ the code fixes it before review.
 ## 🚀 Features
 
 - **One identifier per limit**: every error is `codeLimits.<rule>`, so each limit can be ignored on its own.
-- **Configurable numbers**: parameters, returns, methods and line length are PHPStan parameters.
+- **Configurable numbers and words**: parameters, returns, methods, line length and the American spelling list are PHPStan parameters.
 - **Cognitive complexity included**: ships [`tomasvotruba/cognitive-complexity`](https://github.com/TomasVotruba/cognitive-complexity) with a function limit of 15.
 - **One line of setup**: `code-limits-install` writes a single include into your `phpstan.neon`, with or without `phpstan/extension-installer`.
 - **Laravel preset**: skips `config/` and the skeleton's path concatenations out of the box.
@@ -117,6 +117,8 @@ as `composer test` and IDEs do.
 | `codeLimits.closureUseOrder` | `use (...)` variables are ordered by first usage in the body.                                                                                 |
 | `codeLimits.concat`          | String interpolation or `sprintf()` instead of `.` concatenation.                                                                             |
 | `codeLimits.ellipsis`        | Three ASCII dots `...` instead of the single ellipsis character (U+2026).                                                                     |
+| `codeLimits.transChoice`     | `trans_choice()` with replacements: one argument per line with a trailing comma, not `trans_choice('k', $n, ['count' => $n])`.                |
+| `codeLimits.spelling`        | American spelling in comments, strings and code, from a configurable list: `colour` becomes `color`.                               |
 | `complexity.functionLike`    | Cognitive complexity of a function or method at most 15.                                                                                      |
 
 ---
@@ -134,6 +136,28 @@ parameters:
         maxLineLength: 80
     cognitive_complexity:
         function: 15 # after the code-limits include
+```
+
+`codeLimits.spelling` ships about 1,200 British => American forms, built from hand-written stems and
+the suffixes each group accepts (`colour`, `colourful`, `organisation`, `analysed`, `centred`,
+`travelling`...). Words that only look British (`otherwise`, `exercise`, `promise`, `analyses`) are never
+matched, and pairs that American English also accepts (`cancelled`, `grey`, `judgement`) are left out.
+In comments and strings a word matches as a whole word, in any case. Names, variables and namespaces
+are split into words first (`getColourName`, `COLOUR_CODE`, `$colour`), so each word is checked on its own.
+A comment or string with a letter with a diacritic (`é`, `ç`, `ñ`...) or one of the words of
+`spellingForeignWords` (`le`, `un`, `des`, `pour`, `vous`... by default) is taken as not English and is
+not checked; it is a heuristic, not a language detector, so a short text with none of them is still
+checked. The files of the translations of every locale but `en` (`lang/fr/*`, `resources/lang/de/*`) are skipped
+whole, by the regular expressions of `spellingSkipPaths`. Names in `use` imports are skipped, since they come from other packages; calls to a method or a function
+of a package that is spelled the British way are reported, so turn that word off with `spellingSkip`. Add pairs, or turn defaults off, per project:
+
+```neon
+parameters:
+    codeLimits:
+        spellingAdd:
+            cancelled: canceled
+        spellingSkip:
+            - centre
 ```
 
 Turn a limit off, everywhere or for some paths, with PHPStan's own `ignoreErrors`:

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Boquizo\PHPStanCodeLimits;
 
+use Boquizo\PHPStanCodeLimits\Checks\BritishSpellings;
 use Boquizo\PHPStanCodeLimits\Checks\Check;
 use Boquizo\PHPStanCodeLimits\Checks\ClosureUseOrderCheck;
 use Boquizo\PHPStanCodeLimits\Checks\ConcatenationCheck;
@@ -17,8 +18,10 @@ use Boquizo\PHPStanCodeLimits\Checks\PromotedConstructorCheck;
 use Boquizo\PHPStanCodeLimits\Checks\ReturnCountCheck;
 use Boquizo\PHPStanCodeLimits\Checks\SignatureCheck;
 use Boquizo\PHPStanCodeLimits\Checks\SourceFile;
+use Boquizo\PHPStanCodeLimits\Checks\SpellingCheck;
 use Boquizo\PHPStanCodeLimits\Checks\StaticClosureCheck;
 use Boquizo\PHPStanCodeLimits\Checks\ThrowCheck;
+use Boquizo\PHPStanCodeLimits\Checks\TransChoiceCheck;
 use Boquizo\PHPStanCodeLimits\Checks\TupleDestructuringCheck;
 use InvalidArgumentException;
 use Override;
@@ -51,6 +54,10 @@ final readonly class CodeLimitsRule implements Rule
      *     maxReturns: int,
      *     maxMethods: int,
      *     maxLineLength: int,
+     *     spellingAdd: array<string, string>,
+     *     spellingSkip: list<string>,
+     *     spellingForeignWords: list<string>,
+     *     spellingSkipPaths: list<string>,
      * } $limits
      */
     public function __construct(array $limits)
@@ -70,6 +77,15 @@ final readonly class CodeLimitsRule implements Rule
             new ForeachCheck($limits['maxLineLength']),
             new NestedArgumentsCheck($limits['maxLineLength']),
             new TupleDestructuringCheck,
+            new TransChoiceCheck,
+            new SpellingCheck(
+                BritishSpellings::words(
+                    $limits['spellingAdd'],
+                    $limits['spellingSkip'],
+                ),
+                $limits['spellingForeignWords'],
+                $limits['spellingSkipPaths'],
+            ),
         ];
     }
 

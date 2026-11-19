@@ -49,6 +49,36 @@ final class CodeLimitsRuleTest extends RuleTestCase
         ]);
     }
 
+    public function test_it_reports_trans_choice_calls_without_one_argument_per_line(): void
+    {
+        $message = 'trans_choice(): write one argument per line with a trailing comma when passing a replacement array.';
+
+        $this->analyse([__DIR__.'/Fixtures/TransChoice.php'], [
+            [$message, 5],
+            [$message, 7],
+            [$message, 15],
+        ]);
+    }
+
+    public function test_it_reports_british_spelling_in_comments_and_strings(): void
+    {
+        $this->analyse([__DIR__.'/Fixtures/Spelling.php'], [
+            ['use the American spelling "behavior" instead of "behaviour".', 8],
+            ['use the American spelling "color" instead of "colour".', 8],
+            ['use the American spelling "COLOR" instead of "COLOUR".', 12],
+            ['use the American spelling "color" instead of "colour".', 14],
+            ['use the American spelling "Center" instead of "Centre".', 16],
+            ['use the American spelling "license" instead of "licence".', 17],
+        ]);
+    }
+
+    public function test_it_skips_comments_and_strings_that_are_not_english(): void
+    {
+        $this->analyse([__DIR__.'/Fixtures/SpellingFrench.php'], [
+            ['use the American spelling "color" instead of "colour".', 7],
+        ]);
+    }
+
     public function test_identifiers_are_prefixed_with_code_limits(): void
     {
         $errors = $this->gatherAnalyserErrors([self::FIXTURE]);

@@ -4,6 +4,10 @@ parametersSchema:
         maxReturns: int()
         maxMethods: int()
         maxLineLength: int()
+        spellingAdd: arrayOf(string(), string())
+        spellingSkip: listOf(string())
+        spellingForeignWords: listOf(string())
+        spellingSkipPaths: listOf(string())
     ])
 
 parameters:
@@ -12,6 +16,38 @@ parameters:
         maxReturns: 3
         maxMethods: 20
         maxLineLength: 80
+        # British => American pairs added to the defaults, and British words
+        # of the defaults to turn off. Whole words, in comments and strings.
+        spellingAdd: []
+        spellingSkip: []
+        # A comment or string with one of these words, or with a letter with a
+        # diacritic (é, ç, ñ...), is not English: it is not checked.
+        # Files whose path matches one of these regular expressions are not
+        # checked: by default the translations of every locale but `en`.
+        spellingSkipPaths:
+            - '~(^|/)lang/(?!en($|[/_-]))[a-z]{2,3}([_-][A-Za-z]+)?/~'
+        spellingForeignWords:
+            - le
+            - la
+            - les
+            - un
+            - une
+            - des
+            - du
+            - et
+            - ou
+            - pour
+            - vous
+            - nous
+            - votre
+            - avec
+            - dans
+            - sur
+            - est
+            - sont
+            - pas
+            - que
+            - qui
 
 services:
     -

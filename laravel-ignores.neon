@@ -20,6 +20,8 @@ parameters:
                 - codeLimits.closureUseOrder
                 - codeLimits.concat
                 - codeLimits.ellipsis
+                - codeLimits.transChoice
+                - codeLimits.spelling
             paths:
                 - %currentWorkingDirectory%/config/*
             reportUnmatched: false

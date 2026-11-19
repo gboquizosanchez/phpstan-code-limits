@@ -1,0 +1,252 @@
+{
+    "groups": [
+        {
+            "suffixes": [
+                "",
+                "s",
+                "ed",
+                "ing",
+                "ful",
+                "less",
+                "able",
+                "ite",
+                "ites",
+                "er",
+                "ers",
+                "al",
+                "ally",
+                "ist",
+                "ists",
+                "hood",
+                "hoods",
+                "ly",
+                "y"
+            ],
+            "stems": {
+                "armour": "armor",
+                "arbour": "arbor",
+                "ardour": "ardor",
+                "behaviour": "behavior",
+                "candour": "candor",
+                "clamour": "clamor",
+                "colour": "color",
+                "demeanour": "demeanor",
+                "endeavour": "endeavor",
+                "favour": "favor",
+                "fervour": "fervor",
+                "flavour": "flavor",
+                "harbour": "harbor",
+                "honour": "honor",
+                "humour": "humor",
+                "labour": "labor",
+                "neighbour": "neighbor",
+                "odour": "odor",
+                "parlour": "parlor",
+                "rancour": "rancor",
+                "rigour": "rigor",
+                "rumour": "rumor",
+                "saviour": "savior",
+                "savour": "savor",
+                "splendour": "splendor",
+                "succour": "succor",
+                "tumour": "tumor",
+                "valour": "valor",
+                "vapour": "vapor",
+                "vigour": "vigor"
+            }
+        },
+        {
+            "suffixes": [
+                "e",
+                "es",
+                "ed",
+                "ing",
+                "ation",
+                "ations",
+                "er",
+                "ers",
+                "able"
+            ],
+            "stems": {
+                "anonymis": "anonymiz",
+                "apologis": "apologiz",
+                "authoris": "authoriz",
+                "capitalis": "capitaliz",
+                "categoris": "categoriz",
+                "centralis": "centraliz",
+                "characteris": "characteriz",
+                "civilis": "civiliz",
+                "colonis": "coloniz",
+                "criticis": "criticiz",
+                "customis": "customiz",
+                "digitalis": "digitaliz",
+                "digitis": "digitiz",
+                "emphasis": "emphasiz",
+                "equalis": "equaliz",
+                "familiaris": "familiariz",
+                "finalis": "finaliz",
+                "formalis": "formaliz",
+                "generalis": "generaliz",
+                "harmonis": "harmoniz",
+                "hospitalis": "hospitaliz",
+                "initialis": "initializ",
+                "itemis": "itemiz",
+                "legalis": "legaliz",
+                "localis": "localiz",
+                "materialis": "materializ",
+                "maximis": "maximiz",
+                "memoris": "memoriz",
+                "minimis": "minimiz",
+                "mobilis": "mobiliz",
+                "modernis": "moderniz",
+                "monetis": "monetiz",
+                "neutralis": "neutraliz",
+                "normalis": "normaliz",
+                "optimis": "optimiz",
+                "organis": "organiz",
+                "penalis": "penaliz",
+                "personalis": "personaliz",
+                "prioritis": "prioritiz",
+                "randomis": "randomiz",
+                "rationalis": "rationaliz",
+                "realis": "realiz",
+                "recognis": "recogniz",
+                "revolutionis": "revolutioniz",
+                "serialis": "serializ",
+                "specialis": "specializ",
+                "stabilis": "stabiliz",
+                "standardis": "standardiz",
+                "summaris": "summariz",
+                "symbolis": "symboliz",
+                "sympathis": "sympathiz",
+                "synchronis": "synchroniz",
+                "theoris": "theoriz",
+                "unionis": "unioniz",
+                "utilis": "utiliz",
+                "virtualis": "virtualiz",
+                "visualis": "visualiz"
+            }
+        },
+        {
+            "suffixes": [
+                "e",
+                "ed",
+                "ing",
+                "er",
+                "ers"
+            ],
+            "stems": {
+                "analys": "analyz",
+                "catalys": "catalyz",
+                "paralys": "paralyz"
+            }
+        },
+        {
+            "suffixes": [
+                "",
+                "s"
+            ],
+            "stems": {
+                "calibre": "caliber",
+                "centimetre": "centimeter",
+                "centre": "center",
+                "fibre": "fiber",
+                "kilometre": "kilometer",
+                "litre": "liter",
+                "lustre": "luster",
+                "metre": "meter",
+                "micrometre": "micrometer",
+                "millilitre": "milliliter",
+                "millimetre": "millimeter",
+                "nanometre": "nanometer",
+                "sabre": "saber",
+                "spectre": "specter",
+                "theatre": "theater"
+            }
+        },
+        {
+            "suffixes": [
+                "",
+                "s"
+            ],
+            "stems": {
+                "defence": "defense",
+                "licence": "license",
+                "offence": "offense",
+                "pretence": "pretense"
+            }
+        },
+        {
+            "suffixes": [
+                "ed",
+                "ing",
+                "er",
+                "ers"
+            ],
+            "stems": {
+                "channell": "channel",
+                "fuell": "fuel",
+                "labell": "label",
+                "levell": "level",
+                "modell": "model",
+                "signall": "signal",
+                "totall": "total",
+                "travell": "travel"
+            }
+        },
+        {
+            "suffixes": [
+                "",
+                "s",
+                "al",
+                "ally",
+                "ism"
+            ],
+            "stems": {
+                "sceptic": "skeptic"
+            }
+        }
+    ],
+    "singles": {
+        "centred": "centered",
+        "centring": "centering",
+        "practise": "practice",
+        "practised": "practiced",
+        "practises": "practices",
+        "practising": "practicing",
+        "ageing": "aging",
+        "artefact": "artifact",
+        "artefacts": "artifacts",
+        "licenced": "licensed",
+        "fulfil": "fulfill",
+        "fulfils": "fulfills",
+        "fulfilment": "fulfillment",
+        "enrol": "enroll",
+        "enrols": "enrolls",
+        "enrolment": "enrollment",
+        "instalment": "installment",
+        "instalments": "installments",
+        "skilful": "skillful",
+        "tyre": "tire",
+        "tyres": "tires",
+        "cheque": "check",
+        "cheques": "checks",
+        "aluminium": "aluminum",
+        "sulphur": "sulfur",
+        "mould": "mold",
+        "moulds": "molds",
+        "moulded": "molded",
+        "moulding": "molding",
+        "plough": "plow",
+        "ploughs": "plows",
+        "kerb": "curb",
+        "kerbs": "curbs",
+        "pyjamas": "pajamas",
+        "manoeuvre": "maneuver",
+        "manoeuvres": "maneuvers",
+        "encyclopaedia": "encyclopedia",
+        "maths": "math",
+        "whilst": "while",
+        "amongst": "among"
+    }
+}

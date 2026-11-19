@@ -1,0 +1,4 @@
+parameters:
+    codeLimits:
+        spellingSkip:
+            - Behaviour
