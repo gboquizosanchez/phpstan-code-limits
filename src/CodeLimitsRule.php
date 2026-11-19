@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Boquizo\PHPStanCodeLimits;
 
+use Boquizo\PHPStanCodeLimits\Checks\ArraySpreadCheck;
 use Boquizo\PHPStanCodeLimits\Checks\BritishSpellings;
 use Boquizo\PHPStanCodeLimits\Checks\Check;
 use Boquizo\PHPStanCodeLimits\Checks\ClosureUseOrderCheck;
@@ -74,6 +75,7 @@ final readonly class CodeLimitsRule implements Rule
             new NestedArgumentsCheck($limits['maxLineLength']),
             new TupleDestructuringCheck,
             new TransChoiceCheck,
+            new ArraySpreadCheck,
             new LongCallCheck(
                 $limits['longCallFunctions'],
                 $limits['maxLineLength'],
