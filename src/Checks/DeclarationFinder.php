@@ -9,10 +9,6 @@ use PhpParser\Node\Stmt\ClassLike;
 use PhpParser\Node\Stmt\Function_;
 use PhpParser\NodeFinder;
 
-/**
- * Lists the named functions and the methods of every class-like in a file.
- * Closures and arrow functions are deliberately not listed.
- */
 final class DeclarationFinder
 {
     /**

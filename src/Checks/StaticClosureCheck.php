@@ -21,18 +21,6 @@ use PhpParser\NodeFinder;
 use PhpParser\NodeTraverser;
 use PhpParser\NodeVisitor\ParentConnectingVisitor;
 
-/**
- * A closure or arrow function that is not `static` and does not use `$this`.
- *
- * "Uses `$this`" is any `$this` variable anywhere inside the closure,
- * including nested closures, which inherit the binding of the outer one.
- *
- * Exempt, because the framework binds them: closure arguments of calls named
- * `macro`, `afterCloned` and `command` (method or static); closure arguments
- * of `state` and `sequence` only in files under `database/factories/`; and
- * Pest bodies, i.e., closures passed directly to `test`, `it`, `describe`,
- * `beforeEach`, `afterEach`, `beforeAll`, `afterAll` and `dataset`.
- */
 final class StaticClosureCheck implements Check
 {
     private const array BOUND_CALLS = [
@@ -63,9 +51,6 @@ final class StaticClosureCheck implements Check
         return 'closureStatic';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

@@ -6,12 +6,6 @@ namespace Boquizo\PHPStanCodeLimits\Checks;
 
 use Override;
 
-/**
- * Layout of a function or method signature (see SignatureLayout for how the
- * length is measured). Longer than 80 characters when written on one line: one
- * parameter per line with a trailing comma. 80 or less: on one line. Promoted
- * constructors are left to PromotedConstructorCheck.
- */
 final readonly class SignatureCheck implements Check
 {
     public function __construct(
@@ -24,9 +18,6 @@ final readonly class SignatureCheck implements Check
         return 'signature';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

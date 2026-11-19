@@ -6,15 +6,6 @@ namespace Boquizo\PHPStanCodeLimits;
 
 use RuntimeException;
 
-/**
- * Writes the single include line a project's phpstan.neon needs from this
- * package, replacing the lines older versions wrote. Running it twice changes
- * nothing.
- *
- * The entry point depends on the project: with phpstan/extension-installer the
- * extensions are already loaded (including them again fails), and a Laravel
- * project (one with an `artisan` file) also gets the Laravel ignores.
- */
 final readonly class Installer
 {
     private const string VENDOR = 'vendor/gboquizosanchez/phpstan-code-limits';
@@ -47,6 +38,8 @@ final readonly class Installer
 
     private function entryFile(): string
     {
+        // With phpstan/extension-installer the extensions are already loaded,
+        // and including them again fails.
         $installer = "{$this->projectPath}/vendor/phpstan/extension-installer";
         $standalone = ! is_dir($installer);
         $laravel = is_file("{$this->projectPath}/artisan");

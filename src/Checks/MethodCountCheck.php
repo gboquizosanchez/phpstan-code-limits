@@ -8,9 +8,6 @@ use Override;
 use PhpParser\Node\Stmt\ClassLike;
 use PhpParser\NodeFinder;
 
-/**
- * More than 20 methods in a class, trait, interface, enum, or anonymous class.
- */
 final readonly class MethodCountCheck implements Check
 {
     public function __construct(
@@ -23,9 +20,6 @@ final readonly class MethodCountCheck implements Check
         return 'methods';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

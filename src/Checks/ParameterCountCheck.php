@@ -7,11 +7,6 @@ namespace Boquizo\PHPStanCodeLimits\Checks;
 use Override;
 use PhpParser\Node\Param;
 
-/**
- * More than 3 parameters in a function or method. Promoted parameters of a
- * constructor in a readonly class (a value object) do not count. Closures and
- * arrow functions are not covered.
- */
 final readonly class ParameterCountCheck implements Check
 {
     public function __construct(
@@ -24,9 +19,6 @@ final readonly class ParameterCountCheck implements Check
         return 'params';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

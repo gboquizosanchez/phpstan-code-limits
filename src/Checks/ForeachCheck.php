@@ -20,16 +20,7 @@ use PhpParser\Node\Expr\Variable;
 use PhpParser\Node\Stmt\Foreach_;
 use PhpParser\NodeFinder;
 
-/**
- * The subject of a `foreach` is a plain variable, a property fetch (`$a->b`,
- * `$a?->b`, `A::$b`), a class constant (`A::B`, a deliberate extension of the
- * written rule) or ONE call (function, method, or static method) whose own
- * arguments contain no calls. The receiver of a method chain is not inspected,
- * so `$this->query()->get()` is one call for this rule. When the `foreach (...)
- * {` header written on one line is longer than 80 characters, a call subject
- * is reported. Anything else (ternary, `??`, operators, array literals, casts,
- * `new`, nested calls...) is a violation.
- */
+/** A class constant is also accepted as a subject: a deliberate extension of the written rule. */
 final readonly class ForeachCheck implements Check
 {
     public function __construct(
@@ -42,9 +33,6 @@ final readonly class ForeachCheck implements Check
         return 'foreach';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

@@ -7,23 +7,7 @@ namespace Boquizo\PHPStanCodeLimits\Checks;
 use LogicException;
 use PhpParser\Node\Param;
 
-/**
- * How the parameters of a function declaration are written, and how long the
- * signature would be if it were written on ONE line.
- *
- * Measuring convention: the one-line signature starts at the beginning of the
- * line holding the function name (so the indentation counts and modifiers must
- * share that line) and ends at the first `{` or `;` after the last parameter
- * (inclusive), with every line break collapsed to a single space and no
- * trailing comma. A brace written on its own line is therefore measured as
- * ` {` appended to the signature. Characters are counted, not bytes.
- *
- * A signature is "one line" when the first parameter, the last parameter, and
- * the closing parenthesis all sit on the name line (the brace may be below). It is "one per line" when the first
- * parameter starts below the name line, no two parameters share a line, the
- * last parameter is followed by a trailing comma, and the closing parenthesis
- * is alone on the line after it.
- */
+/** The one-line length counts the indentation, and a brace on its own line as " {". */
 final readonly class SignatureLayout
 {
     public function __construct(

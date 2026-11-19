@@ -10,10 +10,6 @@ use PhpParser\Node\Expr\AssignOp\Concat as ConcatAssign;
 use PhpParser\Node\Expr\BinaryOp\Concat;
 use PhpParser\NodeFinder;
 
-/**
- * Any `.` or `.=` concatenation. A chain such as `$a . $b . $c` is reported
- * once, at its outermost operator. There are no exemptions.
- */
 final class ConcatenationCheck implements Check
 {
     #[Override]
@@ -22,9 +18,6 @@ final class ConcatenationCheck implements Check
         return 'concat';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

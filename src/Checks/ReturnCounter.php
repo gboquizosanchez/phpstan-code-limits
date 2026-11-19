@@ -13,10 +13,6 @@ use PhpParser\NodeTraverser;
 use PhpParser\NodeVisitor;
 use PhpParser\NodeVisitorAbstract;
 
-/**
- * Counts the return statements of a body, skipping nested functions,
- * closures, arrow functions, and class-likes.
- */
 final class ReturnCounter extends NodeVisitorAbstract
 {
     private int $count = 0;

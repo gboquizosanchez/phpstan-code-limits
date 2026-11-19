@@ -11,18 +11,6 @@ use PhpParser\Node\Expr\Variable;
 use PhpParser\Node\Name;
 use PhpParser\NodeFinder;
 
-/**
- * Layout and arguments of `throw_if()` / `throw_unless()` calls (functions,
- * not methods).
- *
- * Layout: the statement written on one line (everything before the call on its
- * line, the call and the `;`) is measured in characters. Up to 80 it must be
- * written on one line; longer, one argument per line with a trailing comma and
- * the closing parenthesis alone on its line.
- *
- * Arguments: the condition (first) and the message (third, when present) must
- * be inline expressions, not a bare variable.
- */
 final readonly class ThrowCheck implements Check
 {
     public function __construct(
@@ -35,9 +23,6 @@ final readonly class ThrowCheck implements Check
         return 'throw';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

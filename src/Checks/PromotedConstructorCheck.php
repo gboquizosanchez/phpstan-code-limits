@@ -6,10 +6,6 @@ namespace Boquizo\PHPStanCodeLimits\Checks;
 
 use Override;
 
-/**
- * A constructor with at least one promoted parameter: one parameter per line
- * with a trailing comma, even when it fits in 80 characters.
- */
 final class PromotedConstructorCheck implements Check
 {
     #[Override]
@@ -18,9 +14,6 @@ final class PromotedConstructorCheck implements Check
         return 'promotedCtor';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

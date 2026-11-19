@@ -10,13 +10,7 @@ use PhpParser\Node\Expr\Closure;
 use PhpParser\Node\Expr\Variable;
 use PhpParser\NodeFinder;
 
-/**
- * A closure with two or more `use (...)` variables must list them in the order
- * of their first usage in the body (by-reference variables count like the
- * others). A variable the body never mentions counts as used last, and a
- * nested closure's own `use` list counts as a usage. Shadowing by a nested
- * closure's parameters is not modeled.
- */
+/** Known limit: a nested closure's parameter that shadows a variable is not modeled. */
 final class ClosureUseOrderCheck implements Check
 {
     #[Override]
@@ -25,9 +19,6 @@ final class ClosureUseOrderCheck implements Check
         return 'closureUseOrder';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

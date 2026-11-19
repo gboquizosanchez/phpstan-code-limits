@@ -6,11 +6,6 @@ namespace Boquizo\PHPStanCodeLimits\Checks;
 
 use Override;
 
-/**
- * More than 3 return statements in a function or method, counting only its
- * own returns (not those of nested closures, arrow functions, functions or
- * anonymous classes).
- */
 final readonly class ReturnCountCheck implements Check
 {
     public function __construct(
@@ -23,9 +18,6 @@ final readonly class ReturnCountCheck implements Check
         return 'returns';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

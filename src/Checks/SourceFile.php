@@ -40,17 +40,12 @@ final readonly class SourceFile
         return preg_replace('/\s*\n\s*/', ' ', $text) ?? $text;
     }
 
-    /**
-     * Returns the bytes in [start, end), the unit of PhpParser file positions.
-     */
+    /** Bytes, not characters: PhpParser file positions are byte offsets. */
     public function slice(int $start, int $end): string
     {
         return mb_substr($this->code, $start, $end - $start, '8bit');
     }
 
-    /**
-     * Returns the byte offset at which the given 1-based line starts.
-     */
     public function lineStart(int $line): int
     {
         $offset = 0;

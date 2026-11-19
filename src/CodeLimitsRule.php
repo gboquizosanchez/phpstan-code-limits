@@ -29,19 +29,10 @@ use Override;
 use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\FileNode;
-use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 
-/**
- * Runs every check once per analyzed file and reports each violation with
- * the identifier `codeLimits.<check id>`.
- *
- * The file is parsed again because the checks need the source text and the
- * byte offsets of the nodes.
- *
- * @implements Rule<FileNode>
- */
+/** @implements Rule<FileNode> */
 final readonly class CodeLimitsRule implements Rule
 {
     /**
@@ -97,15 +88,13 @@ final readonly class CodeLimitsRule implements Rule
         return FileNode::class;
     }
 
-    /**
-     * @return list<IdentifierRuleError>
-     */
     #[Override]
     public function processNode(Node $node, Scope $scope): array
     {
         $path = $scope->getFile();
         $code = (string) file_get_contents($path);
 
+        // The checks need the source text and the byte offsets of the nodes.
         try {
             $file = SourceFile::parse($path, $code);
         } catch (InvalidArgumentException) {

@@ -9,13 +9,6 @@ use PhpParser\Node\Expr\Match_;
 use PhpParser\Node\MatchArm;
 use PhpParser\NodeFinder;
 
-/**
- * A `match` arm with several conditions puts each condition on its own line
- * and the `=> result` on the last condition's line. The commas between the
- * conditions are required by the syntax, so a comma after the last condition
- * is not checked. Arms with one condition and the `default` arm are not
- * covered.
- */
 final class MatchArmCheck implements Check
 {
     #[Override]
@@ -24,9 +17,6 @@ final class MatchArmCheck implements Check
         return 'matchArm';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

@@ -22,30 +22,7 @@ use PhpParser\NodeFinder;
 use PhpParser\NodeTraverser;
 use PhpParser\NodeVisitor\ParentConnectingVisitor;
 
-/**
- * HEURISTIC. Two or more nested call levels inside the arguments of an outer
- * call, unless the whole enclosing statement fits on a single line of at most
- * 80 characters (indentation included).
- *
- * Calls are function, method, static, and `new` expressions. The levels inside
- * the arguments of a call are the deepest chain of calls in them:
- * `outer(count($items))` has one level (fine), `outer(a(b()))` has two
- * (violation). A direct `sprintf()`, `__()` or `trans()` call does not count
- * as a level itself, but its own arguments do. Closure and arrow function
- * bodies are separate expressions and are not entered. The receiver of a
- * method chain is not part of the arguments. Reported once per outermost
- * offending call.
- *
- * The enclosing statement is the nearest statement node, collapsed to one
- * line; a compound statement (`if`, `foreach`...) is therefore usually longer
- * than 80 characters.
- *
- * Exception: an array item that is a builder chain rooted in static
- * `::make()` call (Filament schemas, columns, filters, actions) is a
- * declaration, not a nested call: `components([Section::make(__('x'))
- * ->schema([...])])` counts zero levels for the outer call. Each chain is
- * still checked on its own, so its own arguments keep the limit.
- */
+/** HEURISTIC. A builder chain rooted in a static make() call is a declaration, not a nested call (Filament schemas). */
 final readonly class NestedArgumentsCheck implements Check
 {
     private const array TRANSPARENT = [
@@ -64,9 +41,6 @@ final readonly class NestedArgumentsCheck implements Check
         return 'nestedArgs';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

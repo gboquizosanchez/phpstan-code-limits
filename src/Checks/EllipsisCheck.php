@@ -6,10 +6,6 @@ namespace Boquizo\PHPStanCodeLimits\Checks;
 
 use Override;
 
-/**
- * The single character U+2026 anywhere in the file (code, comments, strings).
- * Each line is reported once.
- */
 final class EllipsisCheck implements Check
 {
     #[Override]
@@ -18,9 +14,6 @@ final class EllipsisCheck implements Check
         return 'ellipsis';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {

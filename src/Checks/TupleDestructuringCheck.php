@@ -16,17 +16,7 @@ use PhpParser\Node\Name;
 use PhpParser\Node\Stmt\ClassMethod;
 use PhpParser\NodeFinder;
 
-/**
- * Destructuring (`[$a, $b] = ...` or `list(...) = ...`, positional or keyed)
- * of the result of one of the project's own methods: `$this->x()`,
- * `self::x()` or `static::x()` where `x` is declared in the SAME file with
- * return type `array` or no return type. Calls to anything else (`explode`,
- * `preg_*`, framework methods...) are never reported.
- *
- * Limitation: rules work per file, so a producer declared in another file (a
- * parent class, a trait) is not seen. Methods are matched by name only, not by
- * class, and `?array` is not treated as `array`.
- */
+/** Known limit: the producer must be declared in the same file, and methods are matched by name only. */
 final class TupleDestructuringCheck implements Check
 {
     #[Override]
@@ -35,9 +25,6 @@ final class TupleDestructuringCheck implements Check
         return 'tuple';
     }
 
-    /**
-     * @return list<Violation>
-     */
     #[Override]
     public function check(SourceFile $file): array
     {
