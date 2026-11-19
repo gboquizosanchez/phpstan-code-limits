@@ -119,6 +119,7 @@ as `composer test` and IDEs do.
 | `codeLimits.ellipsis`        | Three ASCII dots `...` instead of the single ellipsis character (U+2026).                                                                     |
 | `codeLimits.transChoice`     | `trans_choice()` with replacements: one argument per line with a trailing comma, not `trans_choice('k', $n, ['count' => $n])`.                |
 | `codeLimits.spelling`        | American spelling in comments, strings and code, from a configurable list: `colour` becomes `color`.                               |
+| `codeLimits.docblockShape`   | An array shape in a docblock is written one key per line with a trailing comma, unless it has up to 3 keys and fits in 80 characters.|
 | `complexity.functionLike`    | Cognitive complexity of a function or method at most 15.                                                                                      |
 
 ---

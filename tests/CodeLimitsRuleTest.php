@@ -72,6 +72,15 @@ final class CodeLimitsRuleTest extends RuleTestCase
         ]);
     }
 
+    public function test_it_reports_array_shapes_not_written_one_key_per_line(): void
+    {
+        $message = 'write the array shape one key per line with a trailing comma.';
+
+        $this->analyse([__DIR__.'/Fixtures/DocblockShape.php'], [
+            [$message, 10],
+        ]);
+    }
+
     public function test_it_skips_comments_and_strings_that_are_not_english(): void
     {
         $this->analyse([__DIR__.'/Fixtures/SpellingFrench.php'], [
