@@ -41,6 +41,7 @@ final readonly class SourceFile
     }
 
     /** Bytes, not characters: PhpParser file positions are byte offsets. */
+    // @phpstan-ignore codeLimits.docblockProse (a unit that is easy to get wrong)
     public function slice(int $start, int $end): string
     {
         return mb_substr($this->code, $start, $end - $start, '8bit');

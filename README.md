@@ -120,6 +120,9 @@ as `composer test` and IDEs do.
 | `codeLimits.transChoice`     | `trans_choice()` with replacements: one argument per line with a trailing comma, not `trans_choice('k', $n, ['count' => $n])`.                |
 | `codeLimits.spelling`        | American spelling in comments, strings and code, from a configurable list: `colour` becomes `color`.                               |
 | `codeLimits.docblockShape`   | An array shape in a docblock is written one key per line with a trailing comma, unless it has up to 3 keys and fits in 80 characters.|
+| `codeLimits.docblockRedundant` | A docblock repeats the code: `@return`, `@param` or `@var` equal to the native type, `@throws Throwable`, a description made of the name.|
+| `codeLimits.docblockProse`   | A docblock is not prose that narrates the code: none without tags, and one line of text at most before the tags. A kept one needs an ignore with its reason.|
+| `codeLimits.docblockInherited` | `@return`, `@param` or `@var` with the same type the parent class or interface already declares: PHPStan inherits it.                                     |
 | `complexity.functionLike`    | Cognitive complexity of a function or method at most 15.                                                                                      |
 
 ---

@@ -65,6 +65,7 @@ final class CodeLimitsRuleTest extends RuleTestCase
         $this->analyse([__DIR__.'/Fixtures/Spelling.php'], [
             ['use the American spelling "behavior" instead of "behaviour".', 8],
             ['use the American spelling "color" instead of "colour".', 8],
+            ['the docblock is only prose; remove it unless it explains a non-obvious why, a known limit or a safety reason.', 10],
             ['use the American spelling "COLOR" instead of "COLOUR".', 12],
             ['use the American spelling "color" instead of "colour".', 14],
             ['use the American spelling "Center" instead of "Centre".', 16],
@@ -78,6 +79,23 @@ final class CodeLimitsRuleTest extends RuleTestCase
 
         $this->analyse([__DIR__.'/Fixtures/DocblockShape.php'], [
             [$message, 10],
+        ]);
+    }
+
+    public function test_it_reports_docblocks_that_repeat_the_code(): void
+    {
+        $this->analyse([__DIR__.'/Fixtures/DocblockRedundant.php'], [
+            ['@throws Throwable says nothing, any code can throw it; remove it.', 10],
+            ['@throws \\RuntimeException is written twice; remove one.', 12],
+            ['the description only repeats the name; remove it.', 20],
+        ]);
+    }
+
+    public function test_it_reports_prose_docblocks_and_honors_an_ignore_with_a_reason(): void
+    {
+        $this->analyse([__DIR__.'/Fixtures/DocblockProse.php'], [
+            ['the docblock is only prose; remove it unless it explains a non-obvious why, a known limit or a safety reason.', 10],
+            ['the text before the tags narrates the code; keep the tags and remove it unless it explains a non-obvious why, a known limit or a safety reason.', 22],
         ]);
     }
 

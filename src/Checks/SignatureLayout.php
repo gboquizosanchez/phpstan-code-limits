@@ -8,6 +8,7 @@ use LogicException;
 use PhpParser\Node\Param;
 
 /** The one-line length counts the indentation, and a brace on its own line as " {". */
+// @phpstan-ignore codeLimits.docblockProse (measuring convention of the limit)
 final readonly class SignatureLayout
 {
     public function __construct(

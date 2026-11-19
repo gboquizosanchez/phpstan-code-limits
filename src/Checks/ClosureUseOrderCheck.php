@@ -11,6 +11,7 @@ use PhpParser\Node\Expr\Variable;
 use PhpParser\NodeFinder;
 
 /** Known limit: a nested closure's parameter that shadows a variable is not modeled. */
+// @phpstan-ignore codeLimits.docblockProse (known limit of the check)
 final class ClosureUseOrderCheck implements Check
 {
     #[Override]

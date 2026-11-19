@@ -56,3 +56,11 @@ services:
             limits: %codeLimits%
         tags:
             - phpstan.rules.rule
+    -
+        class: Boquizo\PHPStanCodeLimits\DocblockInheritedRule
+        tags:
+            - phpstan.rules.rule
+    -
+        class: Boquizo\PHPStanCodeLimits\DocblockInheritedPropertyRule
+        tags:
+            - phpstan.rules.rule

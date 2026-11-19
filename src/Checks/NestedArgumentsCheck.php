@@ -23,6 +23,7 @@ use PhpParser\NodeTraverser;
 use PhpParser\NodeVisitor\ParentConnectingVisitor;
 
 /** HEURISTIC. A builder chain rooted in a static make() call is a declaration, not a nested call (Filament schemas). */
+// @phpstan-ignore codeLimits.docblockProse (deliberate exception to the limit)
 final readonly class NestedArgumentsCheck implements Check
 {
     private const array TRANSPARENT = [

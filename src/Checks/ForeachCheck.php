@@ -21,6 +21,7 @@ use PhpParser\Node\Stmt\Foreach_;
 use PhpParser\NodeFinder;
 
 /** A class constant is also accepted as a subject: a deliberate extension of the written rule. */
+// @phpstan-ignore codeLimits.docblockProse (deliberate extension of the rule)
 final readonly class ForeachCheck implements Check
 {
     public function __construct(

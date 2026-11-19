@@ -23,6 +23,9 @@ parameters:
                 - codeLimits.transChoice
                 - codeLimits.spelling
                 - codeLimits.docblockShape
+                - codeLimits.docblockRedundant
+                - codeLimits.docblockProse
+                - codeLimits.docblockInherited
             paths:
                 - %currentWorkingDirectory%/config/*
             reportUnmatched: false

@@ -17,6 +17,7 @@ use PhpParser\Node\Stmt\ClassMethod;
 use PhpParser\NodeFinder;
 
 /** Known limit: the producer must be declared in the same file, and methods are matched by name only. */
+// @phpstan-ignore codeLimits.docblockProse (known limit of the check)
 final class TupleDestructuringCheck implements Check
 {
     #[Override]

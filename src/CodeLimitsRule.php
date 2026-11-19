@@ -8,6 +8,8 @@ use Boquizo\PHPStanCodeLimits\Checks\BritishSpellings;
 use Boquizo\PHPStanCodeLimits\Checks\Check;
 use Boquizo\PHPStanCodeLimits\Checks\ClosureUseOrderCheck;
 use Boquizo\PHPStanCodeLimits\Checks\ConcatenationCheck;
+use Boquizo\PHPStanCodeLimits\Checks\DocblockProseCheck;
+use Boquizo\PHPStanCodeLimits\Checks\DocblockRedundantCheck;
 use Boquizo\PHPStanCodeLimits\Checks\DocblockShapeCheck;
 use Boquizo\PHPStanCodeLimits\Checks\EllipsisCheck;
 use Boquizo\PHPStanCodeLimits\Checks\ForeachCheck;
@@ -71,6 +73,8 @@ final readonly class CodeLimitsRule implements Rule
             new TupleDestructuringCheck,
             new TransChoiceCheck,
             new DocblockShapeCheck($limits['maxLineLength']),
+            new DocblockRedundantCheck,
+            new DocblockProseCheck,
             new SpellingCheck(
                 BritishSpellings::words(
                     $limits['spellingAdd'],
